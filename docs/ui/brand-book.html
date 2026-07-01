@@ -1,0 +1,725 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.bb{font-family:'Geist',var(--font-sans);background:#fffffb;color:#000103}
+
+.pg{min-height:320px;border-bottom:2px solid #e8e8e8}
+
+.cover{background:#000103;padding:52px 40px 44px;border-bottom:4px solid #ff312e}
+.cover-tag{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#515052;margin-bottom:14px}
+.cover-logo{font-size:52px;font-weight:800;letter-spacing:-3px;color:#fffffb;line-height:1}
+.cover-logo span{color:#ff312e}
+.cover-tagline{font-size:14px;color:#515052;margin-top:10px;font-style:italic}
+.cover-meta{display:flex;gap:12px;margin-top:32px}
+.cover-pill{background:#111;color:#515052;font-size:11px;font-weight:600;padding:5px 12px;border-radius:4px}
+
+.sec{padding:36px 40px 32px;border-bottom:1px solid #e8e8e8}
+.sec-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff312e;margin-bottom:6px}
+.sec-h{font-size:20px;font-weight:800;letter-spacing:-0.8px;color:#000103;margin-bottom:22px}
+
+.logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.lbox{border-radius:12px;padding:28px 22px;border:1px solid #e8e8e8;display:flex;flex-direction:column;gap:6px}
+.lmark{font-size:24px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.lcap{font-size:10px;color:#888;font-weight:500}
+
+.logo-rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lrule{padding:14px 16px;border-radius:10px;border:1px solid #e8e8e8}
+.lrule.no{background:#fff8f8;border-color:#ffd0cf}
+.lrtag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.lrtag.ok{color:#1a8a4a}.lrtag.no{color:#c8211f}
+.lrdemo{font-size:20px;font-weight:800;letter-spacing:-1px;margin-bottom:5px}
+.lrtext{font-size:11px;color:#515052;line-height:1.5}
+
+.palette{display:grid;grid-template-columns:repeat(5,1fr);border-radius:12px;overflow:hidden;border:1px solid #e8e8e8;margin-bottom:16px}
+.sw{padding:18px 12px}
+.sw-name{font-size:10px;font-weight:700;letter-spacing:.5px;margin-bottom:3px}
+.sw-hex{font-size:10px;font-family:var(--font-mono),monospace;opacity:.7}
+.sw-role{font-size:10px;margin-top:3px;opacity:.6}
+
+.color-rule{padding:14px 18px;background:#fff8f8;border:1px solid #ffd0cf;border-radius:10px;font-size:12px;color:#515052;line-height:1.6}
+.color-rule strong{color:#000103}
+
+.trow{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #f0f0f0}
+.trow:last-child{border-bottom:none}
+.tmeta{min-width:120px;flex-shrink:0}
+.tlabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#888}
+.tspec{font-size:10px;color:#bbb;margin-top:2px;font-family:var(--font-mono),monospace}
+
+.sprow{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid #f0f0f0}
+.sprow:last-child{border-bottom:none}
+.spbar{background:#ff312e;height:7px;border-radius:2px;flex-shrink:0}
+.spname{font-size:11px;font-weight:700;color:#000103;min-width:26px}
+.sppx{font-size:10px;color:#888;font-family:var(--font-mono),monospace;min-width:44px}
+.spuse{font-size:11px;color:#515052}
+
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cbox{padding:18px;background:#f7f7f5;border-radius:12px}
+.clabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#888;margin-bottom:12px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.b-red{background:#ff312e;color:#fffffb;border:none;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:default}
+.b-blk{background:#000103;color:#fffffb;border:none;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:default}
+.b-out{background:#fffffb;color:#000103;border:1.5px solid #d8d8d8;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:default}
+.b-ghost{background:transparent;color:#515052;border:none;font-size:13px;font-weight:500;cursor:default;text-decoration:underline;text-underline-offset:3px;padding:8px 4px}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px}
+.bdg{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+
+.product-card{background:#fffffb;border:1px solid #e8e8e8;border-radius:12px;padding:0;margin-bottom:10px;overflow:hidden}
+.pc-img{height:140px;background:#f7f7f5;display:flex;align-items:center;justify-content:center;font-size:10px;color:#bbb;border-bottom:1px solid #e8e8e8}
+.pc-body{padding:14px 16px 16px}
+.pc-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.pc-info{flex:1;min-width:0}
+.pc-title{font-size:14px;font-weight:700;color:#000103;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-tagline{font-size:11px;color:#515052;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-creator{display:flex;align-items:center;gap:5px;margin-top:6px}
+.pc-av{width:18px;height:18px;border-radius:50%;background:#ff312e;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fffffb;flex-shrink:0}
+.pc-name{font-size:10px;color:#888}
+.pc-stats{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0f0}
+.pc-stat{font-size:11px;font-weight:600;color:#515052}
+.pc-stat span{color:#bbb;font-weight:400}
+
+.feedback-card{background:#fffffb;border:1px solid #e8e8e8;border-radius:10px;padding:14px 16px;margin-bottom:8px}
+.fc-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.fc-av{width:20px;height:20px;border-radius:50%;background:#000103;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fffffb;flex-shrink:0}
+.fc-user{font-size:11px;font-weight:700;color:#000103}
+.fc-rating{display:flex;gap:2px;margin-left:auto}
+.fc-star{font-size:11px;color:#e8e8e8}
+.fc-star.filled{color:#ff312e}
+.fc-field{margin-top:5px}
+.fc-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#888;margin-bottom:2px}
+.fc-text{font-size:12px;color:#000103;line-height:1.5}
+
+.inp-demo{display:flex;flex-direction:column;gap:8px}
+.inp-lbl{font-size:11px;font-weight:700;color:#333;margin-bottom:-4px}
+.inp{width:100%;padding:9px 12px;border:1.5px solid #d8d8d8;border-radius:8px;font-size:13px;background:#fffffb;color:#000103;outline:none;cursor:default;font-family:inherit}
+.inp.focus{border-color:#ff312e}
+
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vbox{padding:14px 16px;border-radius:10px}
+.vbox.do{background:#f0fff6;border:1px solid #c8eedd}
+.vbox.no{background:#fff8f8;border:1px solid #ffd0cf}
+.vtag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.vtag.do{color:#1a8a4a}.vtag.no{color:#c8211f}
+.vtext{font-size:13px;color:#000103;line-height:1.5}
+.vsub{font-size:10px;color:#888;margin-top:4px}
+
+.dont-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ditem{border-radius:10px;padding:14px;border:1px solid #ffd0cf;background:#fff8f8}
+.dicon{font-size:18px;color:#c8211f;margin-bottom:7px}
+.dtitle{font-size:12px;font-weight:700;color:#c8211f;margin-bottom:4px}
+.dtext{font-size:11px;color:#515052;line-height:1.4}
+
+.landing-preview{background:#000103;padding:0;overflow:hidden}
+.lp-bar{background:#000103;border-bottom:1px solid #1a1a1a;padding:8px 20px;display:flex;align-items:center;justify-content:space-between}
+.lp-bar-logo{font-size:15px;font-weight:800;letter-spacing:-1px;color:#fffffb}
+.lp-bar-logo span{color:#ff312e}
+.lp-bar-links{font-size:12px;color:#515052;display:flex;gap:16px}
+.lp-bar-cta{background:#ff312e;color:#fffffb;border:none;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:default}
+.lp-hero{padding:36px 20px 28px;background:#fffffb}
+.lp-badge{display:inline-flex;align-items:center;gap:5px;background:#ff312e12;color:#c8211f;border:1px solid #ff312e33;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.lp-badge .dot{width:5px;height:5px;border-radius:50%;background:#ff312e}
+.lp-h1{font-size:26px;font-weight:800;letter-spacing:-1.2px;color:#000103;line-height:1.15;margin-bottom:10px}
+.lp-h1 em{color:#ff312e;font-style:normal}
+.lp-sub{font-size:13px;color:#515052;margin-bottom:18px;max-width:420px;line-height:1.6}
+.lp-btns{display:flex;gap:10px;margin-bottom:20px}
+.lp-trust{display:flex;align-items:center;gap:8px}
+.lp-avs{display:flex}
+.lp-av{width:24px;height:24px;border-radius:50%;border:2px solid #fffffb;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fffffb;margin-left:-6px}
+.lp-av:first-child{margin-left:0}
+.lp-trust-text{font-size:11px;color:#515052}
+.lp-trust-text strong{color:#000103}
+.lp-section{padding:24px 20px;background:#fffffb;border-top:1px solid #e8e8e8}
+.lp-sec-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#ff312e;margin-bottom:6px}
+.lp-sec-h{font-size:16px;font-weight:800;letter-spacing:-0.6px;color:#000103;margin-bottom:14px}
+.lp-product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lp-prod-card{background:#f7f7f5;border-radius:10px;overflow:hidden}
+.lp-prod-thumb{height:80px;background:#e8e8e8;display:flex;align-items:center;justify-content:center;font-size:8px;color:#bbb}
+.lp-prod-body{padding:10px 12px}
+.lp-prod-name{font-size:12px;font-weight:700;color:#000103;margin-bottom:2px}
+.lp-prod-tagline{font-size:10px;color:#888;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lp-prod-meta{display:flex;gap:6px;margin-top:6px;font-size:9px;color:#bbb}
+.lp-prod-badge{font-size:8px;font-weight:700;padding:2px 6px;border-radius:4px;background:#ff312e12;color:#c8211f;border:1px solid #ff312e33}
+.lp-prod-badge.free{background:#f0fff6;color:#1a8a4a;border-color:#c8eedd}
+.lp-section.dark{background:#000103}
+.lp-sec-h.white{color:#fffffb}
+.lp-cat-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.lp-cat-tab{padding:5px 12px;border-radius:20px;font-size:10px;font-weight:700;border:1.5px solid #e8e8e8;color:#515052;background:#fffffb;cursor:default}
+.lp-cat-tab.active{background:#000103;color:#fffffb;border-color:#000103}
+.lp-logos{padding:16px 20px;background:#fffffb;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.lp-logos-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#bbb;margin-right:16px;white-space:nowrap}
+.lp-logos-list{display:flex;gap:20px;flex-wrap:wrap}
+.lp-litem{font-size:12px;font-weight:700;color:#d8d8d8}
+.lp-feat{background:#000103;padding:28px 20px}
+.lp-feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1a1a1a;border-radius:10px;overflow:hidden;margin-top:16px}
+.lp-fc{background:#0d0d0d;padding:18px 16px}
+.lp-fc-icon{width:32px;height:32px;border-radius:8px;background:#ff312e14;border:1px solid #ff312e33;display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:#ff312e;font-size:16px}
+.lp-fc-title{font-size:13px;font-weight:700;color:#fffffb;margin-bottom:4px}
+.lp-fc-text{font-size:11px;color:#515052;line-height:1.5}
+.lp-stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fffffb;border-top:1px solid #e8e8e8}
+.lp-stat{padding:20px 16px;text-align:center;border-right:1px solid #e8e8e8}
+.lp-stat:last-child{border-right:none}
+.lp-stat-num{font-size:22px;font-weight:800;letter-spacing:-1px;color:#000103}
+.lp-stat-num span{color:#ff312e}
+.lp-stat-lbl{font-size:10px;color:#888;font-weight:500;margin-top:2px}
+.lp-footer{background:#000103;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #1a1a1a}
+.lp-footer-logo{font-size:14px;font-weight:800;letter-spacing:-1px;color:#333138}
+.lp-footer-logo span{color:#ff312e}
+.lp-footer-links{display:flex;gap:16px}
+.lp-footer-links a{font-size:11px;color:#333138;text-decoration:none}
+.lp-footer-copy{font-size:11px;color:#333138}
+
+.dark-preview{background:#000103}
+.dk-announce{background:#ff312e;color:#fffffb;text-align:center;padding:8px;font-size:11px;font-weight:700}
+.dk-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#0d0d0d;border-bottom:1px solid #1a1a1a}
+.dk-logo{font-size:16px;font-weight:800;letter-spacing:-1px;color:#fffffb}
+.dk-logo span{color:#ff312e}
+.dk-links{display:flex;gap:16px;font-size:12px;color:#515052}
+.dk-cta{background:#ff312e;color:#fffffb;border:none;padding:6px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:default}
+.dk-hero{padding:40px 20px 32px;background:#000103}
+.dk-badge{display:inline-flex;align-items:center;gap:5px;background:#ff312e20;color:#ff7775;border:1px solid #ff312e44;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.dk-badge .dot{width:5px;height:5px;border-radius:50%;background:#ff312e}
+.dk-h1{font-size:28px;font-weight:800;letter-spacing:-1.5px;color:#fffffb;line-height:1.15;margin-bottom:10px}
+.dk-h1 em{color:#ff312e;font-style:normal}
+.dk-sub{font-size:13px;color:#515052;margin-bottom:18px;max-width:420px;line-height:1.6}
+.dk-btns{display:flex;gap:10px;margin-bottom:18px}
+.dk-btn-p{background:#ff312e;color:#fffffb;border:none;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:default}
+.dk-btn-s{background:transparent;color:#fffffb;border:1.5px solid #333138;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:default}
+.dk-code{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:10px;padding:16px;font-family:var(--font-mono),monospace;font-size:11px;line-height:1.7}
+.dk-logos{padding:14px 20px;background:#0d0d0d;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;display:flex;align-items:center;gap:16px}
+.dk-logos-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#333138;white-space:nowrap}
+.dk-logos-list{display:flex;gap:16px}
+.dk-litem{font-size:12px;font-weight:700;color:#333138}
+.dk-feats{background:#000103;padding:24px 20px}
+.dk-feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1a1a1a;border-radius:10px;overflow:hidden;margin-top:14px}
+.dk-fc{background:#0d0d0d;padding:16px}
+.dk-fc-icon{width:30px;height:30px;border-radius:7px;background:#ff312e14;border:1px solid #ff312e33;display:flex;align-items:center;justify-content:center;margin-bottom:9px;color:#ff312e;font-size:15px}
+.dk-fc-title{font-size:12px;font-weight:700;color:#fffffb;margin-bottom:3px}
+.dk-fc-text{font-size:11px;color:#515052;line-height:1.4}
+.dk-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #1a1a1a}
+.dk-stat{padding:18px 14px;text-align:center;border-right:1px solid #1a1a1a}
+.dk-stat:last-child{border-right:none}
+.dk-stat-num{font-size:20px;font-weight:800;letter-spacing:-1px;color:#fffffb}
+.dk-stat-num span{color:#ff312e}
+.dk-stat-lbl{font-size:10px;color:#515052;font-weight:500;margin-top:2px}
+.dk-footer{background:#0d0d0d;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #1a1a1a}
+.dk-footer-logo{font-size:14px;font-weight:800;letter-spacing:-1px;color:#333138}
+.dk-footer-logo span{color:#ff312e}
+.dk-footer-links a{font-size:11px;color:#333138;text-decoration:none;margin-left:14px}
+.dk-footer-copy{font-size:11px;color:#333138}
+
+.mobile-frame{display:flex;justify-content:center;padding:28px 20px;background:#f7f7f5}
+.phone{width:300px;background:#fffffb;border-radius:28px;border:6px solid #000103;overflow:hidden}
+.phone-notch{background:#000103;height:22px;display:flex;align-items:center;justify-content:center}
+.phone-notch-pill{width:60px;height:10px;background:#1a1a1a;border-radius:10px}
+.phone-screen{background:#fffffb}
+.mob-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.mob-greeting{font-size:15px;font-weight:800;letter-spacing:-0.5px;color:#000103}
+.mob-greeting span{color:#ff312e}
+.mob-notif{width:30px;height:30px;border-radius:50%;background:#f7f7f5;border:1px solid #e8e8e8;display:flex;align-items:center;justify-content:center;color:#515052;font-size:14px}
+.mob-srch{margin:4px 14px 12px;display:flex;align-items:center;gap:8px;background:#f7f7f5;border:1px solid #e8e8e8;border-radius:10px;padding:8px 12px}
+.mob-srch-text{font-size:12px;color:#bbb;flex:1}
+.mob-pills{display:flex;gap:8px;padding:0 14px;margin-bottom:14px;overflow:hidden}
+.mob-pill{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;border:1.5px solid #e8e8e8;color:#515052;background:#fffffb}
+.mob-pill.active{background:#000103;color:#fffffb;border-color:#000103}
+.mob-section-title{font-size:13px;font-weight:700;color:#000103;padding:0 14px;margin-bottom:10px}
+.mob-product{background:#fffffb;border:1px solid #e8e8e8;border-radius:12px;margin:0 14px 10px;overflow:hidden}
+.mob-prod-img{height:100px;background:#f7f7f5;display:flex;align-items:center;justify-content:center;font-size:9px;color:#bbb}
+.mob-prod-body{padding:12px 14px}
+.mob-prod-title{font-size:13px;font-weight:700;color:#000103;line-height:1.3;margin-bottom:2px}
+.mob-prod-by{font-size:10px;color:#888;margin-bottom:6px}
+.mob-prod-chips{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+.mob-prod-chip{font-size:9px;font-weight:600;padding:2px 8px;border-radius:5px;background:#f7f7f5;color:#515052;border:1px solid #e8e8e8}
+.mob-prod-chip.paid{background:#ff312e12;color:#c8211f;border-color:#ff312e33}
+.mob-prod-stats{display:flex;gap:10px;font-size:10px;color:#888}
+.mob-prod-stats span{font-weight:600;color:#000103}
+.mob-prod-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #f0f0f0}
+.mob-vote-btn{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:6px;border:1.5px solid #e8e8e8;background:#fffffb;font-size:11px;font-weight:700;color:#515052;cursor:default}
+.mob-vote-btn.active{background:#ff312e12;color:#c8211f;border-color:#ff312e33}
+.mob-feedback{background:#fffffb;margin:0 14px 10px;padding:14px;border:1px solid #e8e8e8;border-radius:12px}
+.mob-fb-header{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.mob-fb-av{width:18px;height:18px;border-radius:50%;background:#000103;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#fffffb;flex-shrink:0}
+.mob-fb-user{font-size:10px;font-weight:700;color:#000103}
+.mob-fb-stars{font-size:9px;color:#ff312e;margin-left:auto}
+.mob-fb-text{font-size:11px;color:#515052;line-height:1.5;margin-top:4px}
+.mob-fb-label{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#bbb;margin-bottom:1px}
+.mob-botbar{display:flex;justify-content:space-around;padding:10px 8px 12px;border-top:1px solid #e8e8e8;background:#fffffb}
+.mob-tab{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:default;min-width:40px}
+.mob-tab-icon{font-size:18px;color:#bbb}
+.mob-tab-icon.active{color:#ff312e}
+.mob-tab-label{font-size:9px;color:#bbb;font-weight:600}
+.mob-tab-label.active{color:#ff312e}
+.phone-home{height:10px;background:#f0f0f0;display:flex;align-items:center;justify-content:center}
+.phone-home-bar{width:80px;height:4px;background:#000103;border-radius:4px;opacity:.2}
+</style>
+
+<div class="bb">
+
+<div class="cover pg">
+  <div class="cover-tag">Brand book · v1.1 · bharathunt.org</div>
+  <div class="cover-logo">BharatHunt<span>.</span></div>
+  <div class="cover-tagline">Build karein. Launch karein. Rank karein.</div>
+  <div class="cover-meta">
+    <span class="cover-pill">Updated June 2026</span>
+    <span class="cover-pill">Cinnabar · Pitch · Porcelain</span>
+    <span class="cover-pill">Product showcase</span>
+  </div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">01 — Logo</div>
+  <div class="sec-h">The BharatHunt mark</div>
+  <div class="logo-grid">
+    <div class="lbox" style="background:#fffffb;">
+      <div class="lmark" style="color:#000103;">BharatHunt<span style="color:#ff312e;">.</span></div>
+      <div class="lcap">Primary — on white canvas</div>
+    </div>
+    <div class="lbox" style="background:#000103;border-color:#000103;">
+      <div class="lmark" style="color:#fffffb;">BharatHunt<span style="color:#ff312e;">.</span></div>
+      <div class="lcap" style="color:#515052;">Reversed — on black</div>
+    </div>
+    <div class="lbox" style="background:#ff312e;border-color:#ff312e;">
+      <div class="lmark" style="color:#fffffb;">BharatHunt<span style="color:rgba(255,255,255,0.5);">.</span></div>
+      <div class="lcap" style="color:rgba(255,255,255,0.5);">Brand moment — on red</div>
+    </div>
+    <div class="lbox" style="background:#f7f7f5;">
+      <div class="lmark" style="color:#000103;font-size:16px;">BharatHunt<span style="color:#ff312e;">.</span></div>
+      <div class="lcap">Compact — 16px min size</div>
+    </div>
+  </div>
+  <div class="logo-rule-grid">
+    <div class="lrule">
+      <div class="lrtag ok">✓ Always</div>
+      <div class="lrdemo">BharatHunt<span style="color:#ff312e;">.</span></div>
+      <div class="lrtext">The red period is non-negotiable — it's the brand's signature, not punctuation.</div>
+    </div>
+    <div class="lrule no">
+      <div class="lrtag no">✗ Never</div>
+      <div class="lrdemo" style="color:#ff312e;">BharatHunt.</div>
+      <div class="lrtext">Never colour the whole wordmark red. Period accent only.</div>
+    </div>
+    <div class="lrule no">
+      <div class="lrtag no">✗ Never</div>
+      <div class="lrdemo" style="font-weight:400;letter-spacing:3px;font-size:16px;">BHARATHUNT.</div>
+      <div class="lrtext">No all-caps, no wide tracking. Weight 800, tight spacing always.</div>
+    </div>
+    <div class="lrule no">
+      <div class="lrtag no">✗ Never</div>
+      <div class="lrdemo" style="font-style:italic;">BharatHunt.</div>
+      <div class="lrtext">Never italicize, stretch, rotate, shadow, or add any effects.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">02 — Color</div>
+  <div class="sec-h">Brand palette</div>
+  <div class="palette">
+    <div class="sw" style="background:#ff312e;">
+      <div class="sw-name" style="color:#fffffb;">Cinnabar</div>
+      <div class="sw-hex" style="color:#fffffb;">#FF312E</div>
+      <div class="sw-role" style="color:rgba(255,255,255,0.6);">Primary brand</div>
+    </div>
+    <div class="sw" style="background:#000103;">
+      <div class="sw-name" style="color:#fffffb;">Pitch</div>
+      <div class="sw-hex" style="color:#fffffb;">#000103</div>
+      <div class="sw-role" style="color:#515052;">Text / dark bg</div>
+    </div>
+    <div class="sw" style="background:#fffffb;border-left:1px solid #e8e8e8;">
+      <div class="sw-name" style="color:#000103;">Porcelain</div>
+      <div class="sw-hex" style="color:#515052;">#FFFFFB</div>
+      <div class="sw-role" style="color:#888;">Canvas bg</div>
+    </div>
+    <div class="sw" style="background:#515052;">
+      <div class="sw-name" style="color:#fffffb;">Charcoal</div>
+      <div class="sw-hex" style="color:#fffffb;">#515052</div>
+      <div class="sw-role" style="color:rgba(255,255,255,0.5);">Body / muted</div>
+    </div>
+    <div class="sw" style="background:#e8e8e8;">
+      <div class="sw-name" style="color:#000103;">Ash</div>
+      <div class="sw-hex" style="color:#515052;">#E8E8E8</div>
+      <div class="sw-role" style="color:#888;">Borders only</div>
+    </div>
+  </div>
+  <div class="color-rule"><strong>The Red Rule:</strong> #ff312e is reserved strictly for — the logo period · primary CTA buttons · badge/chip tints · upvote active state · star rating fill · and single emphasis moments. Never use red for body text, large fills, or decoration. When uncertain, use black.</div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">03 — Typography</div>
+  <div class="sec-h">Type scale — Geist</div>
+  <div style="font-size:11px;color:#888;line-height:1.6;margin-bottom:18px;padding:10px 14px;background:#f7f7f5;border-radius:8px;"><strong>Font stack:</strong> Geist (sans) + Geist Mono (code). Variable font, loaded via <code>geist</code> npm package. Weights: 400 (body), 500 (nav), 600 (buttons), 700 (card titles), 800 (headings).</div>
+  <div class="trow"><div class="tmeta"><div class="tlabel">Display</div><div class="tspec">48px · 800 · -2px</div></div><div style="font-size:36px;font-weight:800;letter-spacing:-2px;color:#000103;line-height:1;">Build what matters.</div></div>
+  <div class="trow"><div class="tmeta"><div class="tlabel">H1 Hero</div><div class="tspec">32–36px · 800 · -1.5px</div></div><div style="font-size:26px;font-weight:800;letter-spacing:-1.2px;color:#000103;line-height:1.1;">India ka apna product discovery platform.</div></div>
+  <div class="trow"><div class="tmeta"><div class="tlabel">H2 Section</div><div class="tspec">22px · 800 · -0.8px</div></div><div style="font-size:20px;font-weight:800;letter-spacing:-0.8px;color:#000103;">Trending today in India</div></div>
+  <div class="trow"><div class="tmeta"><div class="tlabel">H3 Card</div><div class="tspec">15px · 700 · 0</div></div><div style="font-size:15px;font-weight:700;color:#000103;">FinSight — AI budgeting</div></div>
+  <div class="trow"><div class="tmeta"><div class="tlabel">Body</div><div class="tspec">14px · 400 · 1.65lh</div></div><div style="font-size:13px;font-weight:400;line-height:1.65;color:#515052;max-width:360px;">Showcase your product to 1,500+ Indian builders. Get structured feedback on what works, what doesn't, and what to build next.</div></div>
+  <div class="trow"><div class="tmeta"><div class="tlabel">UI Label</div><div class="tspec">10–11px · 700 · CAPS</div></div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#888;">Trending today · Newly launched</div></div>
+  <div class="trow"><div class="tmeta"><div class="tlabel">Stat</div><div class="tspec">22px · 800 · -1px</div></div><div style="font-size:22px;font-weight:800;letter-spacing:-1px;color:#000103;"><span style="color:#ff312e;">1.5</span>K+ <span style="font-size:11px;color:#515052;font-weight:400;">builders</span></div></div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">04 — Spacing</div>
+  <div class="sec-h">Space scale</div>
+  <div class="sprow"><div class="spbar" style="width:4px;"></div><div class="spname">xs</div><div class="sppx">4px</div><div class="spuse">Star gaps, tight inline chips</div></div>
+  <div class="sprow"><div class="spbar" style="width:8px;"></div><div class="spname">sm</div><div class="sppx">8px</div><div class="spuse">Badge padding, button icon gap</div></div>
+  <div class="sprow"><div class="spbar" style="width:12px;"></div><div class="spname">md</div><div class="sppx">12px</div><div class="spuse">Card grid gaps, list rows</div></div>
+  <div class="sprow"><div class="spbar" style="width:16px;"></div><div class="spname">lg</div><div class="sppx">16px</div><div class="spuse">Card padding, form rows</div></div>
+  <div class="sprow"><div class="spbar" style="width:24px;"></div><div class="spname">xl</div><div class="sppx">24px</div><div class="spuse">Section internal gaps</div></div>
+  <div class="sprow"><div class="spbar" style="width:32px;"></div><div class="spname">2xl</div><div class="sppx">32–40px</div><div class="spuse">Page horizontal padding</div></div>
+  <div class="sprow"><div class="spbar" style="width:48px;"></div><div class="spname">3xl</div><div class="sppx">48–72px</div><div class="spuse">Section vertical padding</div></div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">05 — Components</div>
+  <div class="sec-h">UI building blocks</div>
+  <div class="comp-grid">
+    <div class="cbox">
+      <div class="clabel">Buttons</div>
+      <div class="btn-row">
+        <button class="b-red">Submit product</button>
+        <button class="b-blk">Upvote</button>
+        <button class="b-out">Save</button>
+        <button class="b-ghost">View profile</button>
+      </div>
+      <div style="font-size:11px;color:#888;line-height:1.5;">Red = 1 primary CTA per screen. Black = secondary action. Outlined = tertiary. Underline = text link. Never two red buttons on one page.</div>
+    </div>
+    <div class="cbox">
+      <div class="clabel">Badges</div>
+      <div class="badge-row" style="margin-bottom:10px;">
+        <span class="bdg" style="background:#ff312e12;color:#c8211f;border:1px solid #ff312e33;">Trending</span>
+        <span class="bdg" style="background:#000103;color:#fffffb;">Free</span>
+        <span class="bdg" style="background:#fff3cd;color:#856404;border:1px solid #ffeaa7;">New</span>
+        <span class="bdg" style="background:#f0fff6;color:#1a8a4a;border:1px solid #c8eedd;">Open source</span>
+        <span class="bdg" style="background:#f7f7f5;color:#515052;border:1px solid #e8e8e8;">AI Tool</span>
+      </div>
+      <div style="font-size:11px;color:#888;line-height:1.5;">Sentence case. Pricing badge always shown (Free/Freemium/Paid). Category badge on cards. Max 2 per card.</div>
+    </div>
+    <div class="cbox" style="grid-column:1/-1;">
+      <div class="clabel">Product card</div>
+      <div class="product-card">
+        <div class="pc-img" style="background:linear-gradient(135deg,#f0f0f0 0%,#e0e0e0 100%);"><span style="color:#bbb;">hero-image.png</span></div>
+        <div class="pc-body">
+          <div class="pc-top">
+            <div class="pc-info">
+              <div class="pc-title">FinSight — AI budgeting</div>
+              <div class="pc-tagline">AI-powered expense tracking for Indian freelancers and creators.</div>
+              <div class="pc-creator">
+                <div class="pc-av">RK</div>
+                <div class="pc-name">Rahul Kumar</div>
+              </div>
+            </div>
+            <span class="bdg" style="background:#ff312e12;color:#c8211f;border:1px solid #ff312e33;font-size:10px;white-space:nowrap;">Trending #3</span>
+          </div>
+          <div class="pc-stats">
+            <div class="pc-stat">↑ 128 <span>upvotes</span></div>
+            <div class="pc-stat">★ 4.5 <span>rating</span></div>
+            <div class="pc-stat">💬 23 <span>feedback</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cbox">
+      <div class="clabel">Feedback card</div>
+      <div class="feedback-card">
+        <div class="fc-top">
+          <div class="fc-av" style="background:#ff312e;">PM</div>
+          <div class="fc-user">Priya Mehta</div>
+          <div class="fc-rating">
+            <span class="fc-star filled">★</span><span class="fc-star filled">★</span><span class="fc-star filled">★</span><span class="fc-star filled">★</span><span class="fc-star">★</span>
+          </div>
+        </div>
+        <div class="fc-field"><div class="fc-label">Loved</div><div class="fc-text">The onboarding was super smooth — connected my UPI in 10 seconds.</div></div>
+        <div class="fc-field" style="margin-top:6px;"><div class="fc-label">Suggestion</div><div class="fc-text">Add support for GST invoice tracking.</div></div>
+      </div>
+      <div style="font-size:11px;color:#888;line-height:1.5;margin-top:8px;">Always show: user avatar, rating stars, loved/didnt_work/suggestion fields. One feedback per user per product.</div>
+    </div>
+    <div class="cbox">
+      <div class="clabel">Form inputs</div>
+      <div class="inp-demo">
+        <div class="inp-lbl">Product name</div>
+        <input class="inp" value="FinSight — AI budgeting" readonly>
+        <div class="inp-lbl">Category</div>
+        <input class="inp focus" value="SaaS" readonly>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">06 — Landing page preview</div>
+  <div class="sec-h">Website — light mode</div>
+  <div class="landing-preview" style="border-radius:12px;overflow:hidden;border:1px solid #e8e8e8;">
+    <div style="background:#000103;padding:9px 20px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:700;color:#fffffb;">
+      <span style="background:#ff312e;color:#fffffb;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;">New</span>
+      BharatHunt is live — 1,500+ builders already on the platform. <span style="color:#ff312e;font-weight:700;">Explore products →</span>
+    </div>
+    <div class="lp-bar">
+      <div class="lp-bar-logo">BharatHunt<span>.</span></div>
+      <div class="lp-bar-links"><span>Products</span><span>Trending</span><span>Categories</span></div>
+      <button class="lp-bar-cta">Submit product →</button>
+    </div>
+    <div class="lp-hero">
+      <div class="lp-badge"><div class="dot"></div>Now in beta</div>
+      <div class="lp-h1">India ka apna<br><em>product discovery</em> platform.</div>
+      <div class="lp-sub">Showcase what you've built. Get structured feedback from real users. Rank on merit — not money.</div>
+      <div class="lp-btns">
+        <button class="b-red" style="font-size:13px;padding:10px 20px;">Explore products →</button>
+        <button class="b-out" style="font-size:13px;padding:9px 20px;">Submit your product</button>
+      </div>
+      <div class="lp-trust">
+        <div class="lp-avs">
+          <div class="lp-av" style="background:#ff312e;">RK</div>
+          <div class="lp-av" style="background:#000103;">PS</div>
+          <div class="lp-av" style="background:#515052;">AM</div>
+          <div class="lp-av" style="background:#333;">VB</div>
+        </div>
+        <div class="lp-trust-text">Trusted by <strong>1,500+</strong> builders across India</div>
+      </div>
+    </div>
+    <div class="lp-logos">
+      <div class="lp-logos-lbl">Building on BharatHunt</div>
+      <div class="lp-logos-list">
+        <div class="lp-litem">SaaS</div><div class="lp-litem">AI Tools</div><div class="lp-litem">Mobile Apps</div>
+        <div class="lp-litem">Open Source</div><div class="lp-litem">UI Kits</div><div class="lp-litem">Games</div>
+      </div>
+    </div>
+    <div class="lp-section">
+      <div class="lp-sec-label">🔥 Trending today</div>
+      <div class="lp-sec-h">What's hot in the last 24 hours</div>
+      <div class="lp-product-grid">
+        <div class="lp-prod-card"><div class="lp-prod-thumb" style="background:linear-gradient(135deg,#ff312e14,#ff312e08);"><span style="color:#bbb;">img</span></div><div class="lp-prod-body"><div class="lp-prod-name">FinSight</div><div class="lp-prod-tagline">AI budgeting for freelancers</div><div class="lp-prod-meta"><span class="lp-prod-badge">↑ 128</span><span class="lp-prod-badge paid">Freemium</span></div></div></div>
+        <div class="lp-prod-card"><div class="lp-prod-thumb" style="background:linear-gradient(135deg,#00010308,#00010314);"><span style="color:#bbb;">img</span></div><div class="lp-prod-body"><div class="lp-prod-name">SnapMenu</div><div class="lp-prod-tagline">QR menu for Indian restaurants</div><div class="lp-prod-meta"><span class="lp-prod-badge">↑ 94</span><span class="lp-prod-badge free">Free</span></div></div></div>
+        <div class="lp-prod-card"><div class="lp-prod-thumb" style="background:linear-gradient(135deg,#e8e8e8,#f0f0f0);"><span style="color:#bbb;">img</span></div><div class="lp-prod-body"><div class="lp-prod-name">CollabSpace</div><div class="lp-prod-tagline">Team workspace for remote teams</div><div class="lp-prod-meta"><span class="lp-prod-badge">↑ 67</span><span class="lp-prod-badge paid">Paid</span></div></div></div>
+      </div>
+    </div>
+    <div class="lp-section">
+      <div class="lp-sec-label">🚀 Newly launched</div>
+      <div class="lp-sec-h">Fresh off the press</div>
+      <div class="lp-cat-tabs">
+        <div class="lp-cat-tab active">All</div>
+        <div class="lp-cat-tab">SaaS</div>
+        <div class="lp-cat-tab">AI Tools</div>
+        <div class="lp-cat-tab">Mobile</div>
+        <div class="lp-cat-tab">Open Source</div>
+      </div>
+      <div class="lp-product-grid">
+        <div class="lp-prod-card"><div class="lp-prod-thumb" style="background:#f0f0f0;"><span style="color:#bbb;">img</span></div><div class="lp-prod-body"><div class="lp-prod-name">CodeReviewAI</div><div class="lp-prod-tagline">Automated code review for Indian startups</div><div class="lp-prod-meta"><span class="lp-prod-badge" style="background:#fff3cd;color:#856404;border-color:#ffeaa7;">New</span></div></div></div>
+        <div class="lp-prod-card"><div class="lp-prod-thumb" style="background:#f0f0f0;"><span style="color:#bbb;">img</span></div><div class="lp-prod-body"><div class="lp-prod-name">StockGuru</div><div class="lp-prod-tagline">NSE/BSE stock tracker for mobile</div><div class="lp-prod-meta"><span class="lp-prod-badge" style="background:#fff3cd;color:#856404;border-color:#ffeaa7;">New</span></div></div></div>
+        <div class="lp-prod-card"><div class="lp-prod-thumb" style="background:#f0f0f0;"><span style="color:#bbb;">img</span></div><div class="lp-prod-body"><div class="lp-prod-name">InvoiceBae</div><div class="lp-prod-tagline">GST invoicing for freelancers</div><div class="lp-prod-meta"><span class="lp-prod-badge" style="background:#fff3cd;color:#856404;border-color:#ffeaa7;">New</span></div></div></div>
+      </div>
+    </div>
+    <div class="lp-feat">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#ff312e;margin-bottom:5px;">More than just upvotes</div>
+      <div style="font-size:18px;font-weight:800;letter-spacing:-0.8px;color:#fffffb;">Why builders choose BharatHunt</div>
+      <div class="lp-feat-grid">
+        <div class="lp-fc"><div class="lp-fc-icon"><i class="ti ti-message" aria-hidden="true"></i></div><div class="lp-fc-title">Structured feedback</div><div class="lp-fc-text">Not just likes — get specific feedback on what works, what doesn't, and what to build next.</div></div>
+        <div class="lp-fc" style="background:#ff312e;"><div class="lp-fc-icon" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fffffb;"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div class="lp-fc-title" style="color:#fffffb;">Rank on merit</div><div class="lp-fc-text" style="color:rgba(255,255,255,.7);">Smart ranking based on views, upvotes, comments, shares, and feedback quality. Pay-to-win nahi hai yahan.</div></div>
+        <div class="lp-fc"><div class="lp-fc-icon"><i class="ti ti-dashboard" aria-hidden="true"></i></div><div class="lp-fc-title">Creator dashboard</div><div class="lp-fc-text">See who's viewing your product, what feedback you're getting, and how your rank is changing.</div></div>
+        <div class="lp-fc"><div class="lp-fc-icon"><i class="ti ti-users" aria-hidden="true"></i></div><div class="lp-fc-title">Community-first</div><div class="lp-fc-text">Built for India's builder community. Your first 1,500 users are already here.</div></div>
+        <div class="lp-fc"><div class="lp-fc-icon"><i class="ti ti-clock" aria-hidden="true"></i></div><div class="lp-fc-title">Permanent presence</div><div class="lp-fc-text">Your product doesn't disappear after 24 hours. It keeps collecting feedback and climbing the ranks.</div></div>
+        <div class="lp-fc"><div class="lp-fc-icon"><i class="ti ti-box" aria-hidden="true"></i></div><div class="lp-fc-title">Any product type</div><div class="lp-fc-text">SaaS, mobile app, AI tool, Chrome extension, UI kit, open source — if you built it, it belongs here.</div></div>
+      </div>
+    </div>
+    <div class="lp-stats">
+      <div class="lp-stat"><div class="lp-stat-num"><span>500</span>+</div><div class="lp-stat-lbl">Products launched</div></div>
+      <div class="lp-stat"><div class="lp-stat-num"><span>1.5</span>K+</div><div class="lp-stat-lbl">Active builders</div></div>
+      <div class="lp-stat"><div class="lp-stat-num"><span>10</span>K+</div><div class="lp-stat-lbl">Feedback given</div></div>
+      <div class="lp-stat"><div class="lp-stat-num"><span>#1</span></div><div class="lp-stat-lbl">Product discovery in India</div></div>
+    </div>
+    <div class="lp-footer">
+      <div class="lp-footer-logo">BharatHunt<span>.</span></div>
+      <div class="lp-footer-links"><a href="#">Products</a><a href="#">Trending</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <div class="lp-footer-copy">© 2026 BharatHunt.org — Made for India's builder community</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">07 — Dark mode</div>
+  <div class="sec-h">Website — dark mode</div>
+  <div class="dark-preview" style="border-radius:12px;overflow:hidden;border:1px solid #1a1a1a;">
+    <div class="dk-announce">BharatHunt is live — 1,500+ builders already on the platform. Explore products →</div>
+    <div class="dk-nav">
+      <div class="dk-logo">BharatHunt<span>.</span></div>
+      <div class="dk-links"><span>Products</span><span>Trending</span><span>Categories</span></div>
+      <button class="dk-cta">Submit product →</button>
+    </div>
+    <div class="dk-hero">
+      <div class="dk-badge"><div class="dot"></div>Now in beta</div>
+      <div class="dk-h1">India ka apna<br><em>product discovery</em> platform.</div>
+      <div class="dk-sub">Showcase what you've built. Get structured feedback from real users. Rank on merit — not money.</div>
+      <div class="dk-btns">
+        <button class="dk-btn-p">Explore products →</button>
+        <button class="dk-btn-s">Submit your product</button>
+      </div>
+      <div class="dk-code">
+        <span style="color:#515052;">// bharathunt.config.json</span><br>
+        <span style="color:#ff7775;">{</span><br>
+        &nbsp;&nbsp;<span style="color:#a8d8ff;">"product"</span>: <span style="color:#98c97e;">"FinSight"</span><span style="color:#fffffb;">,</span><br>
+        &nbsp;&nbsp;<span style="color:#a8d8ff;">"category"</span>: <span style="color:#98c97e;">"SaaS"</span><span style="color:#fffffb;">,</span><br>
+        &nbsp;&nbsp;<span style="color:#a8d8ff;">"rating"</span>: <span style="color:#98c97e;">4.5</span><span style="color:#fffffb;">,</span><br>
+        &nbsp;&nbsp;<span style="color:#a8d8ff;">"upvotes"</span>: <span style="color:#98c97e;">128</span><br>
+        <span style="color:#ff7775;">}</span>
+      </div>
+    </div>
+    <div class="dk-logos">
+      <div class="dk-logos-lbl">Building on BharatHunt</div>
+      <div class="dk-logos-list">
+        <div class="dk-litem">SaaS</div><div class="dk-litem">AI Tools</div><div class="dk-litem">Mobile</div>
+        <div class="dk-litem">Open Source</div><div class="dk-litem">UI Kits</div>
+      </div>
+    </div>
+    <div class="dk-feats">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#ff312e;margin-bottom:5px;">More than just upvotes</div>
+      <div style="font-size:17px;font-weight:800;letter-spacing:-0.8px;color:#fffffb;">Why builders choose BharatHunt</div>
+      <div class="dk-feat-grid">
+        <div class="dk-fc"><div class="dk-fc-icon"><i class="ti ti-message" aria-hidden="true"></i></div><div class="dk-fc-title">Structured feedback</div><div class="dk-fc-text">Not just likes — get specific feedback on what works, what doesn't, and what to build next.</div></div>
+        <div class="dk-fc" style="background:#ff312e;"><div class="dk-fc-icon" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fffffb;"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div class="dk-fc-title" style="color:#fffffb;">Rank on merit</div><div class="dk-fc-text" style="color:rgba(255,255,255,.7);">Smart ranking — views, upvotes, feedback quality. Pay-to-win nahi hai.</div></div>
+        <div class="dk-fc"><div class="dk-fc-icon"><i class="ti ti-dashboard" aria-hidden="true"></i></div><div class="dk-fc-title">Creator dashboard</div><div class="dk-fc-text">Real-time stats on views, feedback, and rank for your products.</div></div>
+        <div class="dk-fc"><div class="dk-fc-icon"><i class="ti ti-users" aria-hidden="true"></i></div><div class="dk-fc-title">Community-first</div><div class="dk-fc-text">1,500+ Indian builders. Built for them. Grows with them.</div></div>
+        <div class="dk-fc"><div class="dk-fc-icon"><i class="ti ti-clock" aria-hidden="true"></i></div><div class="dk-fc-title">Permanent presence</div><div class="dk-fc-text">Your product lives here — keeps collecting feedback and climbing ranks.</div></div>
+        <div class="dk-fc"><div class="dk-fc-icon"><i class="ti ti-box" aria-hidden="true"></i></div><div class="dk-fc-title">Any product type</div><div class="dk-fc-text">SaaS, mobile, AI, Chrome extension, open source — if you built it, it belongs.</div></div>
+      </div>
+    </div>
+    <div class="dk-stats">
+      <div class="dk-stat"><div class="dk-stat-num"><span>500</span>+</div><div class="dk-stat-lbl">Products launched</div></div>
+      <div class="dk-stat"><div class="dk-stat-num"><span>1.5</span>K+</div><div class="dk-stat-lbl">Active builders</div></div>
+      <div class="dk-stat"><div class="dk-stat-num"><span>10</span>K+</div><div class="dk-stat-lbl">Feedback given</div></div>
+      <div class="dk-stat"><div class="dk-stat-num"><span>#1</span></div><div class="dk-stat-lbl">Product discovery</div></div>
+    </div>
+    <div class="dk-footer">
+      <div class="dk-footer-logo">BharatHunt<span>.</span></div>
+      <div><a href="#" class="dk-footer-links">Products</a><a href="#" class="dk-footer-links">Privacy</a><a href="#" class="dk-footer-links">Terms</a></div>
+      <div class="dk-footer-copy">© 2026 BharatHunt.org</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">08 — Mobile app</div>
+  <div class="sec-h">Product discovery on mobile</div>
+  <div class="mobile-frame">
+    <div class="phone">
+      <div class="phone-notch"><div class="phone-notch-pill"></div></div>
+      <div class="phone-screen">
+        <div class="mob-topbar">
+          <div class="mob-greeting">Namaskar, <span>Rahul</span></div>
+          <div class="mob-notif"><i class="ti ti-bell" aria-hidden="true"></i></div>
+        </div>
+        <div class="mob-srch">
+          <i class="ti ti-search" aria-hidden="true" style="font-size:14px;color:#bbb;"></i>
+          <div class="mob-srch-text">Search products, makers, tags...</div>
+        </div>
+        <div class="mob-pills">
+          <div class="mob-pill active">Trending</div>
+          <div class="mob-pill">New</div>
+          <div class="mob-pill">SaaS</div>
+          <div class="mob-pill">AI</div>
+        </div>
+        <div class="mob-section-title">🔥 Trending today</div>
+        <div class="mob-product">
+          <div class="mob-prod-img" style="background:linear-gradient(135deg,#ff312e14,#ff312e08);"><span>hero</span></div>
+          <div class="mob-prod-body">
+            <div class="mob-prod-title">FinSight — AI budgeting</div>
+            <div class="mob-prod-by">by Rahul Kumar</div>
+            <div class="mob-prod-chips">
+              <span class="mob-prod-chip">SaaS</span>
+              <span class="mob-prod-chip paid">Freemium</span>
+            </div>
+            <div class="mob-prod-stats">↑ <span>128</span> · ★ <span>4.5</span> · 💬 <span>23</span></div>
+            <div class="mob-prod-foot">
+              <div class="mob-vote-btn">↑ Upvote</div>
+              <span style="font-size:10px;color:#888;">Ranked #3</span>
+            </div>
+          </div>
+        </div>
+        <div class="mob-product">
+          <div class="mob-prod-img" style="background:linear-gradient(135deg,#00010308,#00010314);"><span>hero</span></div>
+          <div class="mob-prod-body">
+            <div class="mob-prod-title">SnapMenu</div>
+            <div class="mob-prod-by">by Priya Sharma</div>
+            <div class="mob-prod-chips">
+              <span class="mob-prod-chip">Mobile App</span>
+              <span class="mob-prod-chip" style="background:#f0fff6;color:#1a8a4a;border-color:#c8eedd;">Free</span>
+            </div>
+            <div class="mob-prod-stats">↑ <span>94</span> · ★ <span>4.2</span> · 💬 <span>15</span></div>
+            <div class="mob-prod-foot">
+              <div class="mob-vote-btn">↑ Upvote</div>
+              <span style="font-size:10px;color:#888;">Ranked #7</span>
+            </div>
+          </div>
+        </div>
+        <div style="height:12px;background:#f7f7f5;border-top:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8;"></div>
+        <div style="padding:8px 14px 6px;">
+          <div style="font-size:12px;font-weight:700;color:#000103;margin-bottom:8px;">Recent feedback</div>
+          <div class="mob-feedback">
+            <div class="mob-fb-header">
+              <div class="mob-fb-av" style="background:#ff312e;">PM</div>
+              <div class="mob-fb-user">Priya Mehta</div>
+              <div class="mob-fb-stars">★★★★★</div>
+            </div>
+            <div class="mob-fb-label">Loved</div>
+            <div class="mob-fb-text">Connected my UPI in 10 seconds. Super smooth onboarding.</div>
+          </div>
+          <div class="mob-feedback">
+            <div class="mob-fb-header">
+              <div class="mob-fb-av" style="background:#000103;">AK</div>
+              <div class="mob-fb-user">Arun K.</div>
+              <div class="mob-fb-stars">★★★★☆</div>
+            </div>
+            <div class="mob-fb-label">Suggestion</div>
+            <div class="mob-fb-text">Would love GST invoice tracking and quarterly export.</div>
+          </div>
+        </div>
+        <div class="mob-botbar">
+          <div class="mob-tab"><i class="ti ti-home mob-tab-icon active" aria-hidden="true"></i><div class="mob-tab-label active">Home</div></div>
+          <div class="mob-tab"><i class="ti ti-flame mob-tab-icon" aria-hidden="true"></i><div class="mob-tab-label">Trending</div></div>
+          <div class="mob-tab"><i class="ti ti-plus-circle mob-tab-icon" aria-hidden="true"></i><div class="mob-tab-label">Submit</div></div>
+          <div class="mob-tab"><i class="ti ti-bell mob-tab-icon" aria-hidden="true"></i><div class="mob-tab-label">Alerts</div></div>
+          <div class="mob-tab"><i class="ti ti-user mob-tab-icon" aria-hidden="true"></i><div class="mob-tab-label">Profile</div></div>
+        </div>
+      </div>
+      <div class="phone-home"><div class="phone-home-bar"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec pg">
+  <div class="sec-tag">09 — Voice &amp; tone</div>
+  <div class="sec-h">How BharatHunt speaks</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;">
+    <div style="padding:16px;background:#000103;border-radius:10px;text-align:center;">
+      <div style="font-size:16px;font-weight:800;color:#fffffb;margin-bottom:4px;">Direct</div>
+      <div style="font-size:11px;color:#515052;">Say exactly what it does. No fluff.</div>
+    </div>
+    <div style="padding:16px;background:#ff312e;border-radius:10px;text-align:center;">
+      <div style="font-size:16px;font-weight:800;color:#fffffb;margin-bottom:4px;">Desi-first</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.6);">Hindi-English mix is a feature, not a bug.</div>
+    </div>
+    <div style="padding:16px;background:#f7f7f5;border-radius:10px;text-align:center;border:1px solid #e8e8e8;">
+      <div style="font-size:16px;font-weight:800;color:#000103;margin-bottom:4px;">Sharp</div>
+      <div style="font-size:11px;color:#888;">Zero wasted words. Every syllable earns its place.</div>
+    </div>
+  </div>
+  <div class="voice-grid">
+    <div class="vbox do"><div class="vtag do">✓ Write this</div><div class="vtext">Submit your product. Get real feedback.</div><div class="vsub">Clear, specific, action-oriented</div></div>
+    <div class="vbox no"><div class="vtag no">✗ Not this</div><div class="vtext">Seamlessly launch your product and receive valuable community insights today!</div><div class="vsub">Vague, buzzwords, exclamation overload</div></div>
+    <div class="vbox do"><div class="vtag do">✓ Write this</div><div class="vtext">Trending by merit. Pay-to-win nahi hai.</div><div class="vsub">Confident, desi-direct</div></div>
+    <div class="vbox no"><div class="vtag no">✗ Not this</div><div class="vtext">We leverage cutting-edge algorithms to optimize your product's visibility and engagement metrics.</div><div class="vsub">Corporate filler — means nothing</div></div>
+    <div class="vbox do"><div class="vtag do">✓ Write this</div><div class="vtext">Your product doesn't disappear after 24 hours.</div><div class="vsub">Specific value prop, confident claim</div></div>
+    <div class="vbox no"><div class="vtag no">✗ Not this</div><div class="vtext">Oops! There was an error. Please try again later.</div><div class="vsub">Vague error, no action, apologetic</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-tag">10 — Hard don'ts</div>
+  <div class="sec-h">Rules that never break</div>
+  <div class="dont-grid">
+    <div class="ditem"><div class="dicon"><i class="ti ti-droplet" aria-hidden="true"></i></div><div class="dtitle">No gradients</div><div class="dtext">Flat fills only. Gradients contradict the sharp, high-contrast identity.</div></div>
+    <div class="ditem"><div class="dicon"><i class="ti ti-shadow" aria-hidden="true"></i></div><div class="dtitle">No drop shadows</div><div class="dtext">Elevation uses borders and bg change — never box-shadow on cards.</div></div>
+    <div class="ditem"><div class="dicon"><i class="ti ti-palette" aria-hidden="true"></i></div><div class="dtitle">No off-palette</div><div class="dtext">Only the 5 brand colors. No custom tints outside the defined palette.</div></div>
+    <div class="ditem"><div class="dicon"><i class="ti ti-letter-case" aria-hidden="true"></i></div><div class="dtitle">No Title Case UI</div><div class="dtext">Sentence case everywhere in product copy. Caps feel corporate.</div></div>
+    <div class="ditem"><div class="dicon"><i class="ti ti-border-radius" aria-hidden="true"></i></div><div class="dtitle">No pill buttons</div><div class="dtext">8px radius on buttons. Fully rounded pills feel soft — we're sharp.</div></div>
+    <div class="ditem"><div class="dicon"><i class="ti ti-photo" aria-hidden="true"></i></div><div class="dtitle">No stock photos</div><div class="dtext">Product screenshots, mockups, and abstract geometry only. No lifestyle imagery.</div></div>
+  </div>
+</div>
+
+</div>
